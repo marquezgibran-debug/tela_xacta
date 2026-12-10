@@ -1,1 +1,1334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TelaExacta OS v3.3 — Escenarios Antes y Después (Meta 3.3)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Space Grotesk (Retro-Tech), Plus Jakarta Sans (Clean UI) & JetBrains Mono (Y2K System) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
+  <style>
+    /* ==========================================================================
+       SISTEMA DE DISEÑO Y2K CYBER-PASTEL PINK — TELAEXACTA OS v3.3
+       ========================================================================== */
+    :root {
+      --pink-bg-light: #FFF0F6;
+      --pink-pastel: #FFD6E7;
+      --pink-blossom: #FFADD2;
+      --pink-vibrant: #F759AB;
+      --pink-magenta: #EB2F96;
+      --pink-deep: #9E1068;
+      --plum-ink: #2B091E;
+      --chrome-light: #FFFFFF;
+      --chrome-mid: #F3E8EE;
+      --chrome-border: #F49AC2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--pink-bg-light);
+      color: var(--plum-ink);
+      overflow: hidden;
+      user-select: none;
+      /* Cuadrícula retro-futurista Y2K en rosa pastel */
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(255, 173, 210, 0.55) 0%, transparent 38%),
+        radial-gradient(circle at 88% 82%, rgba(247, 89, 171, 0.28) 0%, transparent 42%),
+        linear-gradient(to right, rgba(235, 47, 150, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(235, 47, 150, 0.07) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .font-mono-y2k {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Ventana estilo sistema operativo Y2K con brillo glossy y borde cromado */
+    .y2k-window {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 244, 249, 0.88) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid #F783AC;
+      border-radius: 22px;
+      box-shadow:
+        0 18px 42px -12px rgba(158, 16, 104, 0.22),
+        inset 0 2px 1px rgba(255, 255, 255, 0.95);
+    }
+
+    /* Barra de título Y2K con degradado rosa metálico */
+    .y2k-titlebar {
+      background: linear-gradient(90deg, #FF85C0 0%, #FFB8D9 45%, #FF6BB5 100%);
+      border-bottom: 2px solid #F783AC;
+      border-top-left-radius: 19px;
+      border-top-right-radius: 19px;
+    }
+
+    /* Botón píldora brillante estilo Aqua / Y2K */
+    .y2k-pill-btn {
+      background: linear-gradient(180deg, #FF9ECE 0%, #EB2F96 52%, #C41D7F 100%);
+      border: 1.5px solid #9E1068;
+      box-shadow:
+        0 4px 12px rgba(235, 47, 150, 0.35),
+        inset 0 2px 2px rgba(255, 255, 255, 0.75);
+      color: #FFFFFF;
+      transition: all 0.18s ease;
+    }
+
+    .y2k-pill-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+      box-shadow:
+        0 6px 16px rgba(235, 47, 150, 0.45),
+        inset 0 2px 3px rgba(255, 255, 255, 0.85);
+    }
+
+    .y2k-pill-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .y2k-pill-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Botón secundario pastel cromado */
+    .y2k-chrome-btn {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFE3F0 100%);
+      border: 1.5px solid #F783AC;
+      box-shadow:
+        0 3px 8px rgba(158, 16, 104, 0.12),
+        inset 0 1px 1px #FFFFFF;
+      color: #9E1068;
+      transition: all 0.18s ease;
+    }
+
+    .y2k-chrome-btn:hover:not(:disabled) {
+      background: linear-gradient(180deg, #FFF5F9 0%, #FFD1E6 100%);
+      transform: translateY(-1px);
+    }
+
+    /* Tarjetas internas pastel con efecto cristal */
+    .y2k-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 235, 244, 0.75) 100%);
+      border: 1.5px solid #FBB6CE;
+      border-radius: 18px;
+      box-shadow: 0 6px 18px -6px rgba(158, 16, 104, 0.14);
+    }
+
+    /* Animaciones de transición entre diapositivas */
+    .slide {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px) scale(0.992);
+      transition: opacity 0.32s ease, transform 0.32s ease;
+    }
+
+    .slide.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Destello Y2K sutil */
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.75; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+    .y2k-sparkle {
+      animation: pulseGlow 2.6s infinite ease-in-out;
+    }
+
+    /* Scrollbar estilizada rosa pastel para contenedores internos */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF0F6;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #F783AC;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="h-screen w-screen flex flex-col justify-between p-2 sm:p-4 md:p-5">
+
+  <!-- ========================================================================
+       BARRA SUPERIOR ESTILO Y2K OS (IDENTIDAD DEL PROYECTO)
+       ======================================================================== -->
+  <header class="w-full max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 px-4 py-2 rounded-2xl bg-white/85 backdrop-blur-md border-2 border-pink-300 shadow-sm z-20">
+    <div class="flex items-center gap-2.5">
+      <!-- Indicadores clásicos de ventana Y2K -->
+      <div class="flex items-center gap-1.5">
+        <span class="w-3 h-3 rounded-full bg-pink-500 border border-pink-700 inline-block"></span>
+        <span class="w-3 h-3 rounded-full bg-pink-300 border border-pink-500 inline-block"></span>
+        <span class="w-3 h-3 rounded-full bg-fuchsia-200 border border-pink-400 inline-block"></span>
+      </div>
+      <span class="font-mono-y2k text-xs sm:text-sm font-bold text-pink-900 tracking-tight bg-pink-100/90 px-2.5 py-0.5 rounded-full border border-pink-300 inline-flex items-center gap-1.5">
+        <!-- Patrón base de camiseta SVG -->
+        <svg class="w-4 h-4 text-pink-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Patrón base de camiseta">
+          <path d="M8 3 L12 6 L16 3 L21 6 L19 11 L16 10 L16 21 L8 21 L8 10 L5 11 L3 6 Z" />
+          <line x1="12" y1="8" x2="12" y2="19" stroke-dasharray="2 2" />
+        </svg>
+        <span>TELAEXACTA_OS // META_3.3_ESCENARIOS.EXE</span>
+      </span>
+    </div>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <!-- Botón Pantalla Completa -->
+      <button onclick="toggleFullscreen()" class="y2k-chrome-btn text-xs sm:text-sm font-bold px-3 py-1 rounded-full flex items-center gap-1" title="Modo Pantalla Completa para grabar">
+        <span>⛶ Fullscreen</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       ÁREA PRINCIPAL DE DIAPOSITIVAS (CONTENEDOR CENTRAL Y2K WINDOW)
+       ======================================================================== -->
+  <main class="w-full max-w-7xl mx-auto flex-1 my-2 sm:my-3 relative overflow-hidden flex items-center justify-center">
+
+    <!-- ==================== SLIDE 1: PORTADA Y2K ==================== -->
+    <section class="slide active y2k-window w-full h-full flex-col justify-between overflow-y-auto" data-slide="1">
+      <div class="y2k-titlebar px-5 py-2.5 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="font-mono-y2k text-xs font-bold text-pink-950 bg-white/80 px-2.5 py-0.5 rounded-full">Tela_Xacta // UNIDAD III · META 3.3</span>
+          <span class="text-xs font-semibold text-pink-950 hidden sm:inline">Universidad Autónoma de Baja California (UABC)</span>
+        </div>
+        <span class="font-mono-y2k text-xs font-bold text-pink-950 inline-flex items-center gap-1.5">
+          <span>PATRONAJE IA</span>
+          <svg class="w-4 h-4 text-pink-950 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3 L12 6 L16 3 L21 6 L19 11 L16 10 L16 21 L8 21 L8 10 L5 11 L3 6 Z" />
+            <line x1="12" y1="8" x2="12" y2="19" stroke-dasharray="2 2" />
+          </svg>
+        </span>
+      </div>
+
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 p-5 sm:p-7 items-center">
+        <!-- Columna Izquierda: Título y Propuesta -->
+        <div class="lg:col-span-7 flex flex-col justify-center space-y-3.5">
+          <div class="inline-flex items-center gap-2 self-start bg-pink-100 border border-pink-300 px-3.5 py-1 rounded-full">
+            <svg class="w-4 h-4 text-pink-600 y2k-sparkle shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3 L12 6 L16 3 L21 6 L19 11 L16 10 L16 21 L8 21 L8 10 L5 11 L3 6 Z" />
+              <line x1="12" y1="8" x2="12" y2="19" stroke-dasharray="2 2" />
+            </svg>
+            <span class="font-mono-y2k text-xs font-bold text-pink-800 uppercase tracking-wider">Design Thinking · Diseño por Escenarios</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-pink-950 leading-tight">
+            TelaExacta: <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-600 via-fuchsia-500 to-rose-500">Escenarios Antes y Después</span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-pink-900/90 font-medium leading-relaxed">
+            Presentación de la <strong>Meta 3.3 (Diseño por Escenarios: Antes y Después)</strong> del proyecto <strong>TelaExacta</strong>: Asistente de Patronaje con Inteligencia Artificial Multimodal e Inferencia Híbrida Edge-Cloud para tiendas de telas, desarrollado en la UABC FCITEC.
+          </p>
+
+          <!-- Badges de Tecnologías Y2K -->
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-white border border-pink-300 text-pink-800 shadow-sm">📷 Escaneo Cenital 55 cm</span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-white border border-pink-300 text-pink-800 shadow-sm">📐 OpenCV + Strip Packing 2D</span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-white border border-pink-300 text-pink-800 shadow-sm">🤖 Gemini Flash VLM</span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-white border border-pink-300 text-pink-800 shadow-sm">⚡ PWA + Redis (&lt; 3 ms)</span>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Ficha Académica Estilo Widget Y2K -->
+        <div class="lg:col-span-5">
+          <div class="y2k-card p-5 sm:p-6 space-y-3.5 relative overflow-hidden">
+            <div class="flex items-center justify-between border-b border-pink-200 pb-2.5">
+              <span class="font-mono-y2k text-xs font-bold text-pink-700">ID_EXPEDIENTE // FCITEC-LDS</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-600 text-white">META 3.3</span>
+            </div>
+
+            <div class="space-y-2.5 text-sm">
+              <div class="bg-white/80 p-2.5 rounded-xl border border-pink-200">
+                <p class="text-[11px] font-bold uppercase text-pink-500">Institución y Facultad</p>
+                <p class="font-bold text-pink-950">Universidad Autónoma de Baja California (UABC)</p>
+                <p class="text-xs text-pink-800">Facultad de Ciencias de la Ingeniería y Tecnología (FCITEC) · Lic. en Desarrollo de Software</p>
+              </div>
+
+              <div class="bg-white/80 p-2.5 rounded-xl border border-pink-200">
+                <p class="text-[11px] font-bold uppercase text-pink-500">Asignatura (Clave 48946)</p>
+                <p class="font-bold text-pink-950">Desarrollo de Soluciones con Tecnologías Emergentes</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="bg-white/80 p-2.5 rounded-xl border border-pink-200">
+                  <p class="text-[11px] font-bold uppercase text-pink-500">Estudiante</p>
+                  <p class="font-bold text-pink-950">Gibrán Márquez Torres</p>
+                </div>
+                <div class="bg-white/80 p-2.5 rounded-xl border border-pink-200">
+                  <p class="text-[11px] font-bold uppercase text-pink-500">Docente</p>
+                  <p class="font-bold text-pink-950">José Manuel Muñoz Contreras</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-1 flex items-center justify-between text-xs font-mono-y2k text-pink-700">
+              <span>📍 Ensenada, B.C., México</span>
+              <span>📅 2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-2.5 bg-pink-100/70 border-t border-pink-200 flex items-center justify-between text-xs text-pink-800">
+        <span>Usa las flechas <strong>← →</strong> o los botones inferiores para navegar</span>
+        <span class="font-mono-y2k font-bold">SLIDE 01 / 12</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: MARCO METODOLÓGICO ==================== -->
+    <section class="slide y2k-window w-full h-full flex-col justify-between overflow-y-auto" data-slide="2">
+      <div class="y2k-titlebar px-5 py-2.5 flex items-center justify-between">
+        <span class="font-mono-y2k text-xs font-bold text-pink-950">02 // FUNDAMENTACIÓN TEÓRICA Y METODOLÓGICA</span>
+        <span class="font-mono-y2k text-xs font-bold text-pink-950">DESIGN THINKING · ESCENARIOS</span>
+      </div>
+
+      <div class="flex-1 p-5 sm:p-6 flex flex-col justify-center space-y-4">
+        <div class="text-center max-w-3xl mx-auto">
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-pink-950">¿Por qué diseñar por Escenarios Antes y Después?</h2>
+          <p class="text-xs sm:text-sm text-pink-800 mt-1">Síntesis metodológica basada en los referentes de UX y Design Thinking de la Meta 3.3</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Tarjeta Fuente 1: Software Guru -->
+          <div class="y2k-card p-4 sm:p-5 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-3 py-0.5 rounded-full text-xs font-mono-y2k font-bold bg-pink-600 text-white">FUENTE 01 · SOFTWARE GURU</span>
+                <svg class="w-5 h-5 text-pink-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8 3 L12 6 L16 3 L21 6 L19 11 L16 10 L16 21 L8 21 L8 10 L5 11 L3 6 Z" />
+                  <line x1="12" y1="8" x2="12" y2="19" stroke-dasharray="2 2" />
+                </svg>
+              </div>
+              <h3 class="font-display text-lg font-bold text-pink-950">User Personas y Escenarios Contextuales</h3>
+              <p class="text-xs font-mono-y2k text-pink-600 mb-2">#SGVirtual 20.04 · Elena Itchel (2020)</p>
+              <ul class="space-y-2 text-sm text-pink-900">
+                <li class="flex items-start gap-2"><span class="text-pink-600 font-bold">▸</span><span>Supera la segmentación demográfica tradicional al capturar <strong>motivaciones, frustraciones y nivel tecnológico real</strong>.</span></li>
+                <li class="flex items-start gap-2"><span class="text-pink-600 font-bold">▸</span><span>Los escenarios sitúan al <em>User Persona</em> en una narrativa realista para verificar si la solución encaja con su entorno físico.</span></li>
+              </ul>
+            </div>
+            <div class="bg-pink-100/80 rounded-xl p-2.5 text-xs font-semibold text-pink-900 border border-pink-200">
+              Aplicación en TelaExacta: Contrastamos a <strong>Sofía</strong> (estudiante), <strong>Daniel</strong> (cosplay) y <strong>Carmen</strong> (modista) en piso de ventas.
+            </div>
+          </div>
+
+          <!-- Tarjeta Fuente 2: Jorge Huertas -->
+          <div class="y2k-card p-4 sm:p-5 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-3 py-0.5 rounded-full text-xs font-mono-y2k font-bold bg-fuchsia-600 text-white">FUENTE 02 · DESIGN THINKING 24/7</span>
+                <svg class="w-5 h-5 text-fuchsia-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8 3 L12 6 L16 3 L21 6 L19 11 L16 10 L16 21 L8 21 L8 10 L5 11 L3 6 Z" />
+                  <line x1="12" y1="8" x2="12" y2="19" stroke-dasharray="2 2" />
+                </svg>
+              </div>
+              <h3 class="font-display text-lg font-bold text-pink-950">Herramienta "ESCENARIOS" para Idear y Testear</h3>
+              <p class="text-xs font-mono-y2k text-pink-600 mb-2">Jorge Huertas · T30 Ep. 5 (2023)</p>
+              <ul class="space-y-2 text-sm text-pink-900">
+                <li class="flex items-start gap-2"><span class="text-fuchsia-600 font-bold">▸</span><span>Permite evaluar la experiencia paso a paso antes de programar código productivo, detectando <strong>puntos de quiebre (breakdowns)</strong>.</span></li>
+                <li class="flex items-start gap-2"><span class="text-fuchsia-600 font-bold">▸</span><span>Contrasta el <strong>Escenario Actual ("Antes")</strong> frente al <strong>Escenario Propuesto ("Después")</strong> para validar el valor generado.</span></li>
+              </ul>
+            </div>
+            <div class="bg-pink-100/80 rounded-xl p-2.5 text-xs font-semibold text-pink-900 border border-pink-200">
+              Estructura de análisis: <strong>Actor → Disparador → Secuencia → Quiebre / Resolución → Resultado</strong>.
+            </div>
+          </div>
+        </div>
+
+        <!-- Narrativa integrada en la presentación -->
+        <div class="bg-white/90 border border-pink-300 rounded-xl px-4 py-2.5 text-xs text-pink-950 leading-relaxed shadow-sm">
+          <strong class="text-pink-700 font-mono-y2k">SÍNTESIS METODOLÓGICA:</strong> Combinamos ambos enfoques para situar a nuestros usuarios reales en piso de ventas y contrastar el proceso tradicional contra la experiencia asistida por IA, identificando exactamente dónde ocurre la fricción y cómo se resuelve antes de construir el prototipo final.
+        </div>
+      </div>
+
+      <div class="px-6 py-2 bg-pink-100/70 border-t border-pink-200 flex items-center justify-between text-xs text-pink-800">
+        <span>Meta 3.3 · Diseño por Escenarios</span>
+        <span class="font-mono-y2k font-bold">SLIDE 02 / 12</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: CONTEXTO EMPÍRICO Y ARQUITECTURA ==================== -->
+    <section class="slide y2k-window w-full h-full flex-col justify-between overflow-y-auto" data-slide="3">
+      <div class="y2k-titlebar px-5 py-2.5 flex items-center justify-between">
+        <span class="font-mono-y2k text-xs font-bold text-pink-950">03 // DIAGNÓSTICO EMPÍRICO Y ARQUITECTURA SCAMPER</span>
+        <span class="font-mono-y2k text-xs font-bold text-pink-950">CONTINUIDAD METAS 1.1 – 3.2</span>
+      </div>
+
+      <div class="flex-1 p-5 sm:p-6 flex flex-col justify-center space-y-3.5">
+        <div class="text-center max-w-3xl mx-auto">
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold text-pink-950">Hallazgos Empíricos en Piso de Ventas y Respuesta Técnica</h2>
+          <p class="text-xs text-pink-800 mt-0.5">Métricas observadas en campo (Metas 1.1–1.3) y optimización mediante arquitectura híbrida (Meta 3.2)</p>
+        </div>
+
+        <!-- Indicadores Empíricos Clave (4 Tarjetas Y2K) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="y2k-card p-3.5 text-center">
+            <p class="font-display text-2xl sm:text-3xl font-extrabold text-rose-600">20 min</p>
+            <p class="text-xs font-bold text-pink-950 mt-0.5">Filas en horas pico</p>
+            <p class="text-[11px] text-pink-700">Cuello de botella en corte</p>
+          </div>
+          <div class="y2k-card p-3.5 text-center">
+            <p class="font-display text-2xl sm:text-3xl font-extrabold text-rose-600">3 de 10</p>
+            <p class="text-xs font-bold text-pink-950 mt-0.5">Transacciones recalculadas</p>
+            <p class="text-[11px] text-pink-700">+5 min perdidos por cliente</p>
+          </div>
+          <div class="y2k-card p-3.5 text-center">
+            <p class="font-display text-2xl sm:text-3xl font-extrabold text-pink-600">1.10 – 2.80 m</p>
+            <p class="text-xs font-bold text-pink-950 mt-0.5">Anchos variables de rollo</p>
+            <p class="text-[11px] text-pink-700">Invalidan cálculos previos</p>
+          </div>
+          <div class="y2k-card p-3.5 text-center">
+            <p class="font-display text-2xl sm:text-3xl font-extrabold text-fuchsia-600">0 % Error</p>
+            <p class="text-xs font-bold text-pink-950 mt-0.5">Cálculo determinista 2D</p>
+            <p class="text-[11px] text-pink-700">OpenCV + Strip Packing</p>
+          </div>
+        </div>
+
+        <!-- Arquitectura Tecnológica Integrada (Meta 3.1 y 3.2) -->
+        <div class="y2k-card p-4 sm:p-5 bg-white/90">
+          <h3 class="font-mono-y2k text-xs font-bold uppercase text-pink-700 mb-3">Componentes de la Solución Implementada en el Escenario "Después" (SCAMPER):</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+            <div class="p-3 rounded-xl bg-pink-50 border border-pink-200">
+              <p class="font-bold text-pink-950">1. Estación Cenital Fija (Palancas C y P)</p>
+              <p class="text-pink-800 text-xs mt-1">Tableta táctil 11" + cámara 1080p en brazo rígido a 55 cm + aro LED 5000 K y base calibrada (&gt;96% detección al 1.er intento).</p>
+            </div>
+            <div class="p-3 rounded-xl bg-pink-50 border border-pink-200">
+              <p class="font-bold text-pink-950">2. IA Híbrida Edge-Cloud (Palancas A y M)</p>
+              <p class="text-pink-800 text-xs mt-1">OpenCV.js en navegador (-95% ancho de banda) + empaquetado 2D determinista + <strong>Gemini Flash</strong> para guía textual sin alucinaciones.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-pink-50 border border-pink-200">
+              <p class="font-bold text-pink-950">3. Redis + Folio Asíncrono (Palancas S, E, R)</p>
+              <p class="text-pink-800 text-xs mt-1">Anchos de rollo en Redis (&lt;3 ms), PWA Serverless (&lt;$12 USD/mes) y envío asíncrono de folio <code>#TE-2026-XXX</code> a mesa de corte.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Narrativa integrada en la presentación -->
+        <div class="bg-white/90 border border-pink-300 rounded-xl px-4 py-2 text-xs text-pink-950 leading-relaxed shadow-sm">
+          <strong class="text-pink-700 font-mono-y2k">CONTEXTO OPERATIVO:</strong> En <em>Montaña de Telas</em> (Ensenada), las filas alcanzan 20 min en horas pico porque los rollos varían entre 1.10 m, 1.50 m y 2.80 m. Tras aplicar SCAMPER (Meta 3.2), elegimos la <strong>Variante C</strong> para trasladar el cálculo geométrico al pasillo.
+        </div>
+      </div>
+
+      <div class="px-6 py-2 bg-pink-100/70 border-t border-pink-200 flex items-center justify-between text-xs text-pink-800">
+        <span>Base empírica (Metas 1.1–2.3) + Refinamiento técnico (Metas 3.1–3.2)</span>
+        <span class="font-mono-y2k font-bold">SLIDE 03 / 12</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: ACTORES Y USER PERSONAS ==================== -->
+    <section class="slide y2k-window w-full h-full flex-col justify-between overflow-y-auto" data-slide="4">
+      <div class="y2k-titlebar px-5 py-2.5 flex items-center justify-between">
+        <span class="font-mono-y2k text-xs font-bold text-pink-950">04 // ACTORES Y USER PERSONAS EVALUADOS</span>
+        <span class="font-mono-y2k text-xs font-bold text-pink-950">PERFILES DE USUARIO</span>
+      </div>
+
+      <div class="flex-1 p-5 sm:p-6 flex flex-col justify-center space-y-3.5">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <!-- Sofía (Principal) -->
+          <div class="y2k-card p-4 border-2 border-pink-500 bg-gradient-to-b from-pink-50 to-white relative">
+            <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[10px] font-mono-y2k font-bold bg-pink-600 text-white">PRINCIPAL</span>
+            <div class="w-11 h-11 rounded-2xl bg-pink-200 border border-pink-400 flex items-center justify-center text-2xl mb-2">👩‍🎨</div>
+            <h3 class="font-display font-bold text-lg text-pink-950">Sofía (21 años)</h3>
+            <p class="text-xs font-semibold text-pink-600 mb-2">Estudiante Diseño de Modas (4.° sem.)</p>
+            <p class="text-xs text-pink-900 leading-relaxed"><strong>Contexto:</strong> Lleva bocetos y medidas semanales. Usa smartphone, pero calcula en libreta.</p>
+            <p class="text-xs text-rose-700 mt-2 bg-rose-50 p-2 rounded-lg border border-rose-200"><strong>Dolor:</strong> Ansiedad en mostrador; compró 0.5 m menos y no halló el mismo lote.</p>
+          </div>
+
+          <!-- Daniel -->
+          <div class="y2k-card p-4">
+            <div class="flex justify-between items-start">
+              <div class="w-11 h-11 rounded-2xl bg-fuchsia-100 border border-fuchsia-300 flex items-center justify-center text-2xl mb-2">🎭</div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-mono-y2k font-bold bg-pink-100 text-pink-800">SECUNDARIO 1</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-pink-950">Daniel (32 años)</h3>
+            <p class="text-xs font-semibold text-pink-600 mb-2">Oficinista y aficionado al Cosplay</p>
+            <p class="text-xs text-pink-900 leading-relaxed"><strong>Contexto:</strong> Lleva capturas de videojuegos en su celular; desconoce tecnicismos textiles.</p>
+            <p class="text-xs text-rose-700 mt-2 bg-rose-50 p-2 rounded-lg border border-rose-200"><strong>Dolor:</strong> Intimidación en fila; siempre compra <strong>1 m extra "por si acaso"</strong>.</p>
+          </div>
+
+          <!-- Carmen -->
+          <div class="y2k-card p-4">
+            <div class="flex justify-between items-start">
+              <div class="w-11 h-11 rounded-2xl bg-rose-100 border border-rose-300 flex items-center justify-center text-2xl mb-2">🪡</div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-mono-y2k font-bold bg-pink-100 text-pink-800">SECUNDARIO 2</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-pink-950">Carmen (55 años)</h3>
+            <p class="text-xs font-semibold text-pink-600 mb-2">Modista independiente</p>
+            <p class="text-xs text-pink-900 leading-relaxed"><strong>Contexto:</strong> Nivel digital básico (solo WhatsApp). Calcula "a ojo" sin equivocarse.</p>
+            <p class="text-xs text-rose-700 mt-2 bg-rose-50 p-2 rounded-lg border border-rose-200"><strong>Dolor:</strong> Pierde tiempo laboral por filas detenidas; requiere letras grandes y ayuda.</p>
+          </div>
+
+          <!-- Personal de Corte -->
+          <div class="y2k-card p-4">
+            <div class="flex justify-between items-start">
+              <div class="w-11 h-11 rounded-2xl bg-pink-100 border border-pink-300 flex items-center justify-center text-2xl mb-2">✂️</div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-mono-y2k font-bold bg-pink-100 text-pink-800">OPERATIVO</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-pink-950">Personal de Corte</h3>
+            <p class="text-xs font-semibold text-pink-600 mb-2">Cortadores y asesores de tienda</p>
+            <p class="text-xs text-pink-900 leading-relaxed"><strong>Contexto:</strong> Despachan rollos físicos en mostrador durante horas pico de alta demanda.</p>
+            <p class="text-xs text-rose-700 mt-2 bg-rose-50 p-2 rounded-lg border border-rose-200"><strong>Dolor:</strong> Estrés al detener la fila 5 min por cliente para hacer cálculos manuales.</p>
+          </div>
+        </div>
+
+        <!-- Narrativa integrada en la presentación -->
+        <div class="bg-white/90 border border-pink-300 rounded-xl px-4 py-2 text-xs text-pink-950 leading-relaxed shadow-sm">
+          <strong class="text-pink-700 font-mono-y2k">ENFOQUE MULTI-ACTOR:</strong> Evaluamos principalmente a <strong>Sofía</strong> (usuario principal con bocetos y medidas), contrastando su recorrido con <strong>Daniel</strong> (cosplay), <strong>Carmen</strong> (modista experta) y el <strong>personal de corte</strong>.
+        </div>
+      </div>
+
+      <div class="px-6 py-2 bg-pink-100/70 border-t border-pink-200 flex items-center justify-between text-xs text-pink-800">
+        <span>Coherencia con entrevistas (Meta 1.2) y Mapa de Empatía (Meta 2.1)</span>
+        <span class="font-mono-y2k font-bold">SLIDE 04 / 12</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: ESCENARIO ANTES (PARTE 1 - SOFÍA) ==================== -->
+    <section class="slide y2k-window w-full h-full flex-col justify-between overflow-y-auto" data-slide="5">
+      <div class="y2k-titlebar px-5 py-2.5 flex items-center justify-between" style="background: linear-gradient(90deg, #FDA4AF 0%, #FECDD3 50%, #FB7185 100%);">
+        <span class="font-mono-y2k text-xs font-bold text-rose-950">05 // ESCENARIO ACTUAL ("ANTES" — SIN TELAEXACTA) · PARTE 1/2</span>
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-y2k font-bold bg-rose-700 text-white">ESTADO CRÍTICO</span>
+      </div>
+
+      <div class="flex-1 p-5 sm:p-6 flex flex-col justify-center space-y-3.5">
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-3 py-1 rounded-full bg-white border border-rose-300 font-bold text-rose-900">🕒 Viernes 4:30 p.m. (Hora pico)</span>
+            <span class="px-3 py-1 rounded-full bg-white border border-rose-300 font-bold text-rose-900">🎯 Disparador: Entrega escolar urgente</span>
+          </div>
+        </div>
+
+        <!-- Pasos 1 a 3 del Escenario Antes -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="y2k-card p-4 border-rose-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono-y2k text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-200 text-rose-900">PASO 01 · ENTRADA</span>
+                <span class="text-xl">📓</span>
+              </div>
+              <h3 class="font-bold text-base text-pink-950 mb-1">Boceto y medidas en libreta</h3>
+              <p class="text-xs sm:text-sm text-pink-900 leading-relaxed">
+                Sofía llega a la tienda con su boceto dibujado a mano, sus medidas corporales en centímetros y una referencia guardada en Pinterest, pero sin saber cuánto rinde la tela.
+              </p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-rose-200 text-xs font-semibold text-rose-700">
+              Emoción: Entusiasmo inicial con ligera incertidumbre.
+            </div>
+          </div>
+
+          <div class="y2k-card p-4 border-rose-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono-y2k text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-200 text-rose-900">PASO 02 · PASILLOS</span>
+                <span class="text-xl">🌀</span>
+              </div>
+              <h3 class="font-bold text-base text-pink-950 mb-1">Deambulación y etiquetas confusas</h3>
+              <p class="text-xs sm:text-sm text-pink-900 leading-relaxed">
+                Pasa <strong>más de 15 minutos</strong> revisando rollos. Las etiquetas usan jerga técnica y no destacan claramente que el rollo elegido mide <strong>1.10 m de ancho</strong> (y no 1.50 m como la guía que vio en internet).
+              </p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-rose-200 text-xs font-semibold text-rose-700">
+              Emoción: Confusión y sobrecarga cognitiva.
+            </div>
+          </div>
+
+          <div class="y2k-card p-4 border-rose-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono-y2k text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-200 text-rose-900">PASO 03 · ESTIMACIÓN</span>
+                <span class="text-xl">🧮</span>
+              </div>
+              <h3 class="font-bold text-base text-pink-950 mb-1">Cálculo mental "a ojo" y fila</h3>
+              <p class="text-xs sm:text-sm text-pink-900 leading-relaxed">
+                Sin ninguna herramienta en el pasillo, Sofía estima mentalmente <strong>1.5 metros</strong> y se forma en una fila congestionada de <strong>20 minutos</strong> frente a la mesa de corte.
+              </p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-rose-200 text-xs font-semibold text-rose-700">
+              Emoción: Ansiedad y temor a haberse equivocado.
+            </div>
+          </div>
+        </div>
+
+        <!-- Narrativa integrada en la presentación -->
+        <div class="bg-rose-50/95 border border-rose-300 rounded-xl px-4 py-2 text-xs text-rose-950 leading-relaxed shadow-sm">
+          <strong class="text-rose-800 font-mono-y2k">RELATO "ANTES" (FASE PASILLOS):</strong> Un viernes a las 4:30 p.m., Sofía busca tela para una falda escolar. Tras 15 minutos dudando frente a etiquetas técnicas que no resaltan el ancho real de 1.10 m, calcula 1.5 m a ojo y espera 20 minutos en fila con creciente ansiedad.
+        </div>
+      </div>
+
+      <div class="px-6 py-2 bg-rose-100/80 border-t border-rose-200 flex items-center justify-between text-xs text-rose-900">
+        <span>Escenario "Antes" (Parte 1) · Evidencia hallazgos N03, N06, N08, N09</span>
+        <span class="font-mono-y2k font-bold">SLIDE 05 / 12</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: ESCENARIO ANTES (PARTE 2 - QUIEBRE) ==================== -->
+    <section class="slide y2k-window w-full h-full flex-col justify-between overflow-y-auto" data-slide="6">
+      <div class="y2k-titlebar px-5 py-2.5 flex items-center justify-between" style="background: linear-gradient(90deg, #FB7185 0%, #FDA4AF 50%, #F43F5E 100%);">
+        <span class="font-mono-y2k text-xs font-bold text-white">06 // ESCENARIO ACTUAL ("ANTES") · PUNTO DE QUIEBRE Y CONSECUENCIAS</span>
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-y2k font-bold bg-white text-rose-700">BREAKDOWN DETECTADO</span>
+      </div>
+
+      <div class="flex-1 p-5 sm:p-6 flex flex-col justify-center space-y-3.5">
+            <p class="text-xs sm:text-sm text-rose-100">
+              Tras 20 minutos de espera, el empleado verifica el rollo físico y detecta que el cálculo de Sofía es insuficiente.
+            </p>
+          </div>
+          <div class="bg-white text-rose-900 px-4 py-2.5 rounded-xl text-center shrink-0">
+            <p class="font-display text-2xl font-extrabold">+5 min</p>
+            <p class="text-[11px] font-bold">Fila paralizada</p>
+          </div>
+        </div>
+
+        <!-- Pasos 4 a 6 y Consecuencias -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="y2k-card p-4 border-rose-300">
+            <span class="font-mono-y2k text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-200 text-rose-900">PASO 04 · RECÁLCULO</span>
+            <h3 class="font-bold text-base text-pink-950 mt-2 mb-1">Pausa operativa bajo presión</h3>
+            <p class="text-xs sm:text-sm text-pink-900 leading-relaxed">
+              El cortador detiene el despacho físico para ayudar a Sofía a recalcular sobre el mostrador, mientras los clientes detrás (como Carmen) muestran desesperación.
+            </p>
+          </div>
+
+          <div class="y2k-card p-4 border-rose-300">
+            <span class="font-mono-y2k text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-200 text-rose-900">PASO 05 · DECISIÓN FORZADA</span>
+            <h3 class="font-bold text-base text-pink-950 mt-2 mb-1">Compra imprecisa por estrés</h3>
+            <p class="text-xs sm:text-sm text-pink-900 leading-relaxed">
+              Bajo presión social, Sofía compra de más (gastando presupuesto extra) o se lleva menos tela y descubre en casa que le falta <strong>0.5 m</strong>, arriesgando no hallar el mismo lote.
+            </p>
+          </div>
+
+          <div class="y2k-card p-4 border-rose-300 bg-rose-50/90">
+            <span class="font-mono-y2k text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-700 text-white">RESULTADO NEGATIVO</span>
+            <h3 class="font-bold text-base text-rose-950 mt-2 mb-1">Impacto sistémico en tienda</h3>
+            <ul class="text-xs text-rose-900 space-y-1.5 mt-1">
+              <li>• <strong>Cliente:</strong> Frustración, gasto innecesario y ansiedad.</li>
+              <li>• <strong>Operación:</strong> Cuellos de botella y abandono de fila (<code>N12</code>).</li>
+              <li>• <strong>Personal:</strong> Sobrecarga y estrés en horas pico (<code>N10</code>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Narrativa integrada en la presentación -->
+        <div class="bg-rose-50/95 border border-rose-300 rounded-xl px-4 py-2 text-xs text-rose-950 leading-relaxed shadow-sm">
+          <strong class="text-rose-800 font-mono-y2k">RELATO "ANTES" (PUNTO DE QUIEBRE):</strong> Al llegar al mostrador, el cortador detecta que el rollo mide 1.10 m y que 1.5 m son insuficientes. La fila se paraliza 5 minutos bajo presión social, provocando compra imprecisa, desperdicio o riesgo de no volver a hallar el mismo lote.
+        </div>
+      </div>
+
+      <div class="px-6 py-2 bg-rose-100/80 border-t border-rose-200 flex items-center justify-between text-xs text-rose-900">
+        <span>Escenario "Antes" (Parte 2) · Causa raíz: Verificación centralizada en mostrador</span>
+        <span class="font-mono-y2k font-bold">SLIDE 06 / 12</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: ESCENARIO DESPUÉS (PARTE 1 - SOFÍA) ==================== -->
+    <section class="slide y2k-window w-full h-full flex-col justify-between overflow-y-auto" data-slide="7">
+      <div class="y2k-titlebar px-5 py-2.5 flex items-center justify-between">
+        <span class="font-mono-y2k text-xs font-bold text-pink-950">07 // ESCENARIO PROPUESTO ("DESPUÉS" — CON TELAEXACTA) · PARTE 1/2</span>
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-y2k font-bold bg-pink-600 text-white inline-flex items-center gap-1.5">
+          <span>SOLUCIÓN ACTIVA</span>
+          <svg class="w-3.5 h-3.5 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3 L12 6 L16 3 L21 6 L19 11 L16 10 L16 21 L8 21 L8 10 L5 11 L3 6 Z" />
+            <line x1="12" y1="8" x2="12" y2="19" stroke-dasharray="2 2" />
+          </svg>
+        </span>
+      </div>
+
+      <div class="flex-1 p-5 sm:p-6 flex flex-col justify-center space-y-3.5">
+
+        <!-- Pasos 1 a 3 del Escenario Después -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="y2k-card p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono-y2k text-xs font-bold px-2.5 py-0.5 rounded-full bg-pink-200 text-pink-950">PASO 01 · ESCANEO CENITAL</span>
+                <span class="text-xl">📸</span>
+              </div>
+              <h3 class="font-bold text-base text-pink-950 mb-1">Captura fija sin desenfoque</h3>
+              <p class="text-xs sm:text-sm text-pink-900 leading-relaxed">
+                Sofía selecciona <em>"Falda"</em> en la tableta de 11" y coloca su boceto sobre la base calibrada bajo la cámara cenital a <strong>55 cm</strong> con luz LED neutra (<strong>5000 K</strong>). OpenCV.js optimiza la imagen localmente (180 KB).
+              </p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-pink-200 text-xs font-semibold text-pink-700">
+              Ventaja SCAMPER (C + A): Detección &gt;96% en el primer intento.
+            </div>
+          </div>
+
+          <div class="y2k-card p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono-y2k text-xs font-bold px-2.5 py-0.5 rounded-full bg-pink-200 text-pink-950">PASO 02 · ANCHO REAL</span>
+                <span class="text-xl">📏</span>
+              </div>
+              <h3 class="font-bold text-base text-pink-950 mb-1">Medidas + Inventario en Redis</h3>
+              <p class="text-xs sm:text-sm text-pink-900 leading-relaxed">
+                Ingresa cintura y largo en cm (validados &gt; 0) y elige su tela del catálogo. <strong>Redis</strong> consulta en <strong>&lt; 3 ms</strong> el ancho real del rollo (<strong>1.10 m</strong>) y verifica existencias disponibles.
+              </p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-pink-200 text-xs font-semibold text-pink-700">
+              Ventaja SCAMPER (S): Elimina sorpresas por anchos variables.
+            </div>
+          </div>
+
+          <div class="y2k-card p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono-y2k text-xs font-bold px-2.5 py-0.5 rounded-full bg-pink-200 text-pink-950">PASO 03 · CÁLCULO 2D</span>
+                <span class="text-xl">🧩</span>
+              </div>
+              <h3 class="font-bold text-base text-pink-950 mb-1">Acomodo visual + IA amigable</h3>
+              <p class="text-xs sm:text-sm text-pink-900 leading-relaxed">
+                El motor determinista (<strong>Strip Packing 2D</strong>) calcula exactamente <strong>2.15 m</strong> (con margen de seguridad) y dibuja cómo caben las piezas en 1.10 m, mientras <strong>Gemini Flash</strong> explica la recomendación sin jerga.
+              </p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-pink-200 text-xs font-semibold text-pink-700">
+              Ventaja SCAMPER (M): 0% de alucinación matemática.
+            </div>
+          </div>
+        </div>
+
+        <!-- Narrativa integrada en la presentación -->
+        <div class="bg-white/90 border border-pink-300 rounded-xl px-4 py-2 text-xs text-pink-950 leading-relaxed shadow-sm">
+          <strong class="text-pink-700 font-mono-y2k">RELATO "DESPUÉS" (PRE-COMPRA EN PASILLO):</strong> Antes de formarse, Sofía coloca su boceto bajo la estación cenital fija (55 cm, luz 5000 K), ingresa sus medidas y Redis consulta el ancho real de 1.10 m para calcular 2.15 m exactos con diagrama 2D y explicación clara de Gemini Flash.
+        </div>
+      </div>
+
+      <div class="px-6 py-2 bg-pink-100/70 border-t border-pink-200 flex items-center justify-between text-xs text-pink-800">
+        <span>Escenario "Después" (Parte 1) · Historias HU-01, HU-02, HU-04</span>
+        <span class="font-mono-y2k font-bold">SLIDE 07 / 12</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: ESCENARIO DESPUÉS (PARTE 2 - RESOLUCIÓN) ==================== -->
+    <section class="slide y2k-window w-full h-full flex-col justify-between overflow-y-auto" data-slide="8">
+      <div class="y2k-titlebar px-5 py-2.5 flex items-center justify-between">
+        <span class="font-mono-y2k text-xs font-bold text-pink-950">08 // ESCENARIO PROPUESTO ("DESPUÉS") · RESOLUCIÓN Y DESPACHO</span>
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-y2k font-bold bg-emerald-600 text-white">FLUJO OPTIMIZADO ✓</span>
+      </div>
+
+      <div class="flex-1 p-5 sm:p-6 flex flex-col justify-center space-y-3.5">
+        <!-- Punto de Resolución Destacado -->
+        <div class="bg-gradient-to-r from-pink-600 via-fuchsia-600 to-pink-700 text-white p-4 sm:p-5 rounded-2xl shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <span class="font-mono-y2k text-xs font-bold bg-white/20 px-2.5 py-0.5 rounded-full inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 3 L12 6 L16 3 L21 6 L19 11 L16 10 L16 21 L8 21 L8 10 L5 11 L3 6 Z" />
+                <line x1="12" y1="8" x2="12" y2="19" stroke-dasharray="2 2" />
+              </svg>
+              <span>PUNTO DE RESOLUCIÓN · FOLIO ELECTRÓNICO ASÍNCRONO</span>
+            </span>
+            <h2 class="font-display text-xl sm:text-2xl font-extrabold">Folio #TE-2026-042 enviado al instante a la mesa de corte</h2>
+            <p class="text-xs sm:text-sm text-pink-100">
+              La cola de eventos (MQTT / Pub/Sub) notifica al mostrador en segundo plano sin bloquear la pantalla de Sofía.
+            </p>
+          </div>
+          <div class="bg-white text-pink-950 px-4 py-2.5 rounded-xl text-center shrink-0 border-2 border-pink-200">
+            <p class="font-display text-2xl font-extrabold text-pink-600">&lt; 2 min</p>
+            <p class="text-[11px] font-bold">Despacho directo</p>
+          </div>
+        </div>
+
+        <!-- Pasos 4 y 5 + Resultado Esperado -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="y2k-card p-4">
+            <span class="font-mono-y2k text-xs font-bold px-2.5 py-0.5 rounded-full bg-pink-200 text-pink-950">PASO 04 · EMISIÓN DE ORDEN</span>
+            <h3 class="font-bold text-base text-pink-950 mt-2 mb-1">Resumen claro y notas de corte</h3>
+            <p class="text-xs sm:text-sm text-pink-900 leading-relaxed">
+              Sofía agrega una nota opcional (<em>"cortar en una sola pieza"</em>) y recibe su folio único en pantalla (o ticket), conservando su total anonimato sin cuentas ni registros.
+            </p>
+          </div>
+
+          <div class="y2k-card p-4">
+            <span class="font-mono-y2k text-xs font-bold px-2.5 py-0.5 rounded-full bg-pink-200 text-pink-950">PASO 05 · CORTE DIRECTO</span>
+            <h3 class="font-bold text-base text-pink-950 mt-2 mb-1">Cero recálculos en mostrador</h3>
+            <p class="text-xs sm:text-sm text-pink-900 leading-relaxed">
+              Al llegar su turno, el cortador visualiza el folio con tela, ancho verificado (1.10 m) y metraje exacto (2.15 m). Procede directo al corte sin detener la fila.
+            </p>
+          </div>
+
+          <div class="y2k-card p-4 bg-pink-50/90 border-pink-400">
+            <span class="font-mono-y2k text-xs font-bold px-2.5 py-0.5 rounded-full bg-pink-600 text-white">RESULTADO ESPERADO</span>
+            <h3 class="font-bold text-base text-pink-950 mt-2 mb-1">Transformación integral</h3>
+            <ul class="text-xs text-pink-950 space-y-1.5 mt-1">
+              <li>• <strong>Sofía:</strong> Certidumbre total, cero desperdicio y proyecto completo.</li>
+              <li>• <strong>Fila:</strong> Reducción de espera de 20 min a <strong>&le; 4 min</strong>.</li>
+              <li>• <strong>Tienda:</strong> Mayor rotación de ventas y respaldo humano disponible.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Narrativa integrada en la presentación -->
+        <div class="bg-white/90 border border-pink-300 rounded-xl px-4 py-2 text-xs text-pink-950 leading-relaxed shadow-sm">
+          <strong class="text-pink-700 font-mono-y2k">RELATO "DESPUÉS" (DESPACHO DIRECTO):</strong> Al emitir el folio <code>#TE-2026-042</code> mediante mensajería asíncrona, Sofía llega al mostrador con tela, ancho (1.10 m) y metraje (2.15 m) ya validados, completando el corte en menos de 2 minutos sin detener la fila.
+        </div>
+      </div>
+
+      <div class="px-6 py-2 bg-pink-100/70 border-t border-pink-200 flex items-center justify-between text-xs text-pink-800">
+        <span>Escenario "Después" (Parte 2) · Historias HU-03, HU-05, HU-07</span>
+        <span class="font-mono-y2k font-bold">SLIDE 08 / 12</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: ESCENARIOS COMPLEMENTARIOS (DANIEL Y CARMEN) ==================== -->
+    <section class="slide y2k-window w-full h-full flex-col justify-between overflow-y-auto" data-slide="9">
+      <div class="y2k-titlebar px-5 py-2.5 flex items-center justify-between">
+        <span class="font-mono-y2k text-xs font-bold text-pink-950">09 // ESCENARIOS COMPLEMENTARIOS · VALIDACIÓN MULTI-ACTOR</span>
+        <span class="font-mono-y2k text-xs font-bold text-pink-950">META 3.1 + META 3.3</span>
+      </div>
+
+      <div class="flex-1 p-5 sm:p-6 flex flex-col justify-center space-y-3.5">
+        <div class="text-center">
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-pink-950">Cómo TelaExacta Transforma Otros Perfiles</h2>
+          <p class="text-xs sm:text-sm text-pink-800">Incorporando los hallazgos del Juego de Roles (Meta 3.1): accesibilidad, QR móvil y modo experto</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Caso Daniel (Cosplay) -->
+          <div class="y2k-card p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between border-b border-pink-200 pb-2">
+              <div class="flex items-center gap-2.5">
+                <span class="text-2xl">🎭</span>
+                <div>
+                  <h3 class="font-display font-bold text-lg text-pink-950">Escenario B: Daniel (Cosplay)</h3>
+                  <p class="text-xs text-pink-600">Usuario inexperto en terminología textil</p>
+                </div>
+              </div>
+              <span class="font-mono-y2k text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-900">HU-04 · HU-06</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="bg-rose-50 border border-rose-200 p-3 rounded-xl">
+                <p class="font-bold text-rose-800 mb-1">❌ ANTES (Sin solución)</p>
+                <p class="text-rose-950 leading-relaxed">Lleva captura de videojuego en su celular, se intimida ante el cortador y siempre compra <strong>+1 metro extra "por si acaso"</strong>, gastando dinero de más.</p>
+              </div>
+              <div class="bg-pink-50 border border-pink-300 p-3 rounded-xl">
+                <p class="font-bold text-pink-800 mb-1 flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5 text-pink-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M8 3 L12 6 L16 3 L21 6 L19 11 L16 10 L16 21 L8 21 L8 10 L5 11 L3 6 Z" />
+                    <line x1="12" y1="8" x2="12" y2="19" stroke-dasharray="2 2" />
+                  </svg>
+                  <span>DESPUÉS (Con TelaExacta)</span>
+                </p>
+                <p class="text-pink-950 leading-relaxed">Sube su captura vía <strong>QR anónimo</strong>, recibe un rango con margen de seguridad en lenguaje simple y puede pulsar <strong>"Solicitar ayuda del personal"</strong> sin perder sus datos.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Caso Carmen (Modista Experta) -->
+          <div class="y2k-card p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between border-b border-pink-200 pb-2">
+              <div class="flex items-center gap-2.5">
+                <span class="text-2xl">🪡</span>
+                <div>
+                  <h3 class="font-display font-bold text-lg text-pink-950">Escenario C: Carmen (Modista)</h3>
+                  <p class="text-xs text-pink-600">Experta en costura · Nivel digital básico</p>
+                </div>
+              </div>
+              <span class="font-mono-y2k text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-pink-200 text-pink-900">HU-05 · MODO EXPERTO</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="bg-rose-50 border border-rose-200 p-3 rounded-xl">
+                <p class="font-bold text-rose-800 mb-1">❌ ANTES (Sin solución)</p>
+                <p class="text-rose-950 leading-relaxed">Ya sabe cuánta tela necesita, pero pierde <strong>20 min de su jornada laboral</strong> atrapada detrás de compradores indecisos que detienen al cortador.</p>
+              </div>
+              <div class="bg-pink-50 border border-pink-300 p-3 rounded-xl">
+                <p class="font-bold text-pink-800 mb-1 flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5 text-pink-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M8 3 L12 6 L16 3 L21 6 L19 11 L16 10 L16 21 L8 21 L8 10 L5 11 L3 6 Z" />
+                    <line x1="12" y1="8" x2="12" y2="19" stroke-dasharray="2 2" />
+                  </svg>
+                  <span>DESPUÉS (Con TelaExacta)</span>
+                </p>
+                <p class="text-pink-950 leading-relaxed">La fila fluye al despejarse los recálculos; además, si usa el kiosco, cuenta con <strong>letras grandes</strong> y un <strong>Modo Avanzado</strong> para ajustar metros manualmente.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Narrativa integrada en la presentación -->
+        <div class="bg-white/90 border border-pink-300 rounded-xl px-4 py-2 text-xs text-pink-950 leading-relaxed shadow-sm">
+          <strong class="text-pink-700 font-mono-y2k">INCLUSIÓN Y ACCESIBILIDAD:</strong> Daniel evita gastos excedentes subiendo capturas desde su celular y cuenta con respaldo humano permanente; Carmen aprovecha filas ágiles y un modo avanzado con tipografía grande.
+        </div>
+      </div>
+
+      <div class="px-6 py-2 bg-pink-100/70 border-t border-pink-200 flex items-center justify-between text-xs text-pink-800">
+        <span>Inclusión de modos adaptativos y degradación elegante (Meta 3.1)</span>
+        <span class="font-mono-y2k font-bold">SLIDE 09 / 12</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: SIMULADOR INTERACTIVO EN VIVO ==================== -->
+    <section class="slide y2k-window w-full h-full flex-col justify-between overflow-y-auto" data-slide="10">
+      <div class="y2k-titlebar px-5 py-2.5 flex items-center justify-between">
+        <span class="font-mono-y2k text-xs font-bold text-pink-950">10 // SIMULACIÓN INTERACTIVA · MOTOR DETERMINISTA + VLM</span>
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-y2k font-bold bg-white text-pink-700">DEMO INTERACTIVA</span>
+      </div>
+
+      <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center space-y-3">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                1.50 m<br><span class="text-[10px] font-sans font-normal">Estándar</span>
+              </button>
+              <button type="button" onclick="setRollWidth(2.80)" id="btnW280" class="roll-btn py-2 px-2 rounded-xl text-xs font-mono-y2k font-bold border-2 border-pink-300 bg-white text-pink-900 transition">
+                2.80 m<br><span class="text-[10px] font-sans font-normal">Doble Ancho</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-pink-50 p-3 rounded-xl border border-pink-200 text-xs space-y-1">
+            <p class="font-bold text-pink-950">🤖 Explicación Gemini Flash (VLM):</p>
+            <p id="simAiText" class="text-pink-800 leading-relaxed">
+              Para un rollo angosto de 1.10 m, los paneles de la falda deben acomodarse en dos hileras longitudinales. Se incluye +15 cm de margen de seguridad.
+            </p>
+          </div>
+        </div>
+
+        <!-- Panel Derecho: Visualización Strip Packing 2D + Folio -->
+        <div class="lg:col-span-7 y2k-card p-4 sm:p-5 flex flex-col justify-between space-y-3 bg-white">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-pink-200 pb-2">
+            <div>
+              <span class="font-mono-y2k text-[11px] font-bold text-pink-600">ESTIMACIÓN SUGERIDA (STRIP PACKING 2D)</span>
+              <h3 class="font-display text-xl sm:text-2xl font-extrabold text-pink-950">
+                Metraje requerido: <span id="simMeters" class="text-pink-600">2.15 m</span>
+                <span id="simRange" class="text-xs font-mono-y2k font-normal text-pink-700">(Base 2.00 m + margen)</span>
+              </h3>
+            </div>
+            <span id="simFolio" class="font-mono-y2k text-xs font-bold px-3 py-1 rounded-full bg-pink-100 border border-pink-400 text-pink-900">
+              FOLIO #TE-2026-042
+            </span>
+          </div>
+
+          <!-- Lienzo Visual del Rollo de Tela -->
+          <div class="bg-pink-50/80 border-2 border-dashed border-pink-400 rounded-2xl p-3">
+            <div class="flex justify-between text-[11px] font-mono-y2k font-bold text-pink-800 mb-1.5">
+              <span>◀ ORILLO SUPERIOR DEL ROLLO</span>
+              <span id="simWidthLabel">ANCHO REAL: 1.10 m</span>
+              <span>ORILLO INFERIOR ▶</span>
+            </div>
+            <div id="simFabricCanvas" class="w-full h-32 sm:h-36 bg-white rounded-xl border border-pink-300 p-2 grid grid-cols-3 gap-2 transition-all">
+              <!-- Piezas dinámicas renderizadas por JS -->
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs text-pink-800">
+            <span>✓ Despacho asíncrono MQTT listo para mesa de corte</span>
+            <span class="font-bold text-pink-700">100% Anónimo · Sin registro</span>
+          </div>
+        </div>
+        </div>
+
+        <!-- Narrativa integrada en la presentación -->
+        <div class="bg-white/90 border border-pink-300 rounded-xl px-4 py-2 text-xs text-pink-950 leading-relaxed shadow-sm">
+          <strong class="text-pink-700 font-mono-y2k">VALIDACIÓN EN TIEMPO REAL:</strong> Al alternar el ancho del rollo en inventario (1.10 m, 1.50 m o 2.80 m) o el perfil de usuario, el motor Strip Packing 2D recalcula al instante el acomodo de piezas, el metraje sugerido y la guía en lenguaje cotidiano.
+        </div>
+      </div>
+
+      <div class="px-6 py-2 bg-pink-100/70 border-t border-pink-200 flex items-center justify-between text-xs text-pink-800">
+        <span>Prueba interactiva: Cambia el ancho del rollo (1.10 m / 1.50 m / 2.80 m) para observar el recálculo</span>
+        <span class="font-mono-y2k font-bold">SLIDE 10 / 12</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 11: MATRIZ COMPARATIVA ANTES VS DESPUÉS ==================== -->
+    <section class="slide y2k-window w-full h-full flex-col justify-between overflow-y-auto" data-slide="11">
+      <div class="y2k-titlebar px-5 py-2.5 flex items-center justify-between">
+        <span class="font-mono-y2k text-xs font-bold text-pink-950">11 // SÍNTESIS COMPARATIVA · ANTES VS. DESPUÉS</span>
+        <span class="font-mono-y2k text-xs font-bold text-pink-950">IMPACTO OPERATIVO Y UX</span>
+      </div>
+
+      <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center space-y-2.5">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-gradient-to-r from-pink-200 via-pink-100 to-fuchsia-200 text-pink-950 font-display">
+                <th class="p-3 border-b border-pink-300">Dimensión Evaluada</th>
+                <th class="p-3 border-b border-pink-300 text-rose-800">Escenario Actual ("Antes")</th>
+                <th class="p-3 border-b border-pink-300 text-pink-800">Escenario Propuesto ("Después")</th>
+                <th class="p-3 border-b border-pink-300 text-center">Mejora</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-pink-100">
+              <tr>
+                <td class="p-2.5 font-bold text-pink-950">Tiempo de espera en fila</td>
+                <td class="p-2.5 text-rose-800 bg-rose-50/40">Hasta <strong>20 minutos</strong> en horas pico</td>
+                <td class="p-2.5 text-pink-950 bg-pink-50/40"><strong>&le; 4 minutos</strong> (despacho directo)</td>
+                <td class="p-2.5 text-center font-mono-y2k font-bold text-emerald-700">-80% espera</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-bold text-pink-950">Verificación de metraje</td>
+                <td class="p-2.5 text-rose-800 bg-rose-50/40">En mesa de corte (+5 min deteniendo fila)</td>
+                <td class="p-2.5 text-pink-950 bg-pink-50/40">En pasillo (&lt; 45 s) antes de formarse</td>
+                <td class="p-2.5 text-center font-mono-y2k font-bold text-emerald-700">Pre-compra</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-bold text-pink-950">Precisión según ancho real</td>
+                <td class="p-2.5 text-rose-800 bg-rose-50/40">30% de transacciones con error de cálculo</td>
+                <td class="p-2.5 text-pink-950 bg-pink-50/40"><strong>0% error aritmético</strong> (OpenCV + Redis)</td>
+                <td class="p-2.5 text-center font-mono-y2k font-bold text-emerald-700">Determinista</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-bold text-pink-950">Economía del comprador</td>
+                <td class="p-2.5 text-rose-800 bg-rose-50/40">Compra de +1 m extra "por si acaso" o falta</td>
+                <td class="p-2.5 text-pink-950 bg-pink-50/40">Rango exacto con margen controlado + vista 2D</td>
+                <td class="p-2.5 text-center font-mono-y2k font-bold text-emerald-700">Ahorro real</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-bold text-pink-950">Experiencia emocional y UX</td>
+                <td class="p-2.5 text-rose-800 bg-rose-50/40">Ansiedad, intimidación por jerga y estrés</td>
+                <td class="p-2.5 text-pink-950 bg-pink-50/40">Autonomía, letras grandes y ayuda humana</td>
+                <td class="p-2.5 text-center font-mono-y2k font-bold text-emerald-700">Accesible</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-bold text-pink-950">Costo operativo en tienda</td>
+                <td class="p-2.5 text-rose-800 bg-rose-50/40">Pérdida de ventas por abandono de fila</td>
+                <td class="p-2.5 text-pink-950 bg-pink-50/40">PWA + Serverless (<strong>&lt; $12 USD/mes</strong>)</td>
+                <td class="p-2.5 text-center font-mono-y2k font-bold text-emerald-700">Viable</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Narrativa integrada en la presentación -->
+        <div class="bg-white/90 border border-pink-300 rounded-xl px-4 py-2 text-xs text-pink-950 leading-relaxed shadow-sm">
+          <strong class="text-pink-700 font-mono-y2k">IMPACTO CUANTITATIVO:</strong> Reducimos la fila de 20 min a &le; 4 min, trasladamos la verificación del mostrador al pasillo (&lt; 45 s), eliminamos el 30% de errores de cálculo y mantenemos la operación Serverless por debajo de $12 USD/mes.
+        </div>
+      </div>
+
+      <div class="px-6 py-2 bg-pink-100/70 border-t border-pink-200 flex items-center justify-between text-xs text-pink-800">
+        <span>Validación integral de objetivos del proyecto TelaExacta</span>
+        <span class="font-mono-y2k font-bold">SLIDE 11 / 12</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 12: CONCLUSIONES Y REFERENCIAS ==================== -->
+    <section class="slide y2k-window w-full h-full flex-col justify-between overflow-y-auto" data-slide="12">
+      <div class="y2k-titlebar px-5 py-2.5 flex items-center justify-between">
+        <span class="font-mono-y2k text-xs font-bold text-pink-950">12 // CONCLUSIONES DE LA META 3.3 Y REFERENCIAS</span>
+        <span class="font-mono-y2k text-xs font-bold text-pink-950 inline-flex items-center gap-1.5">
+          <span>CIERRE UNIDAD III</span>
+          <svg class="w-4 h-4 text-pink-950 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3 L12 6 L16 3 L21 6 L19 11 L16 10 L16 21 L8 21 L8 10 L5 11 L3 6 Z" />
+            <line x1="12" y1="8" x2="12" y2="19" stroke-dasharray="2 2" />
+          </svg>
+        </span>
+      </div>
+
+      <div class="flex-1 p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        <!-- Conclusiones -->
+        <div class="lg:col-span-7 y2k-card p-5 space-y-3">
+          <span class="px-3 py-0.5 rounded-full text-xs font-mono-y2k font-bold bg-pink-600 text-white">CONCLUSIONES CLAVE</span>
+          <h2 class="font-display text-2xl font-extrabold text-pink-950">Valor del Diseño por Escenarios en TelaExacta</h2>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-pink-950 leading-relaxed">
+            <li class="flex items-start gap-2">
+              <span class="text-pink-600 font-bold">01.</span>
+              <span><strong>Validación centrada en el contexto:</strong> Contrastar el "Antes" y el "Después" confirmó que trasladar el cálculo geométrico al pasillo elimina el punto de quiebre en la mesa de corte sin reemplazar al personal.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-pink-600 font-bold">02.</span>
+              <span><strong>Sinergia con SCAMPER:</strong> La estación cenital fija (5000 K), el cálculo determinista (Strip Packing) y el folio asíncrono resuelven los dolores reales de Sofía, Daniel y Carmen.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-pink-600 font-bold">03.</span>
+              <span><strong>Preparación para Unidad IV:</strong> Los flujos validados en estos escenarios constituyen la base directa para construir y testear el prototipo interactivo de alta fidelidad, devolviendo certidumbre técnica al comprador y eficiencia al personal de corte.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Referencias APA 7 -->
+        <div class="lg:col-span-5 y2k-card p-5 space-y-2.5 bg-white/95">
+          <span class="px-3 py-0.5 rounded-full text-xs font-mono-y2k font-bold bg-fuchsia-600 text-white">REFERENCIAS (APA 7)</span>
+          <div class="space-y-2.5 text-[11px] sm:text-xs text-pink-950 leading-relaxed">
+            <p class="p-2 rounded-xl bg-pink-50 border border-pink-200">
+              <strong>Design Thinking 24/7 by Jorge Huertas.</strong> (2023, 17 de abril). <em>Qué es y cómo usar la herramienta "ESCENARIOS" para idear, testear productos y servicios T 30 - Ep 5</em> [Archivo de video]. YouTube. https://www.youtube.com/watch?v=eqq2kk-Hmu8
+            </p>
+            <p class="p-2 rounded-xl bg-pink-50 border border-pink-200">
+              <strong>Software Guru.</strong> (2020, 5 de mayo). <em>#SGVirtual 20.04 La importancia de crear User Personas y Escenarios</em> [Archivo de video]. YouTube. https://www.youtube.com/watch?v=uzyRxNJKuSA
+            </p>
+            <p class="p-2 rounded-xl bg-pink-50 border border-pink-200">
+              <strong>Márquez Torres, G.</strong> (2026). <em>Avance 1 y Avance 2 del proyecto TelaExacta (Metas 1.1 a 3.2)</em>. Universidad Autónoma de Baja California (UABC).
+            </p>
+          </div>
+          <div class="pt-1 text-center font-mono-y2k text-xs font-bold text-pink-700 inline-flex items-center justify-center gap-1.5 w-full">
+            <svg class="w-4 h-4 text-pink-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3 L12 6 L16 3 L21 6 L19 11 L16 10 L16 21 L8 21 L8 10 L5 11 L3 6 Z" />
+              <line x1="12" y1="8" x2="12" y2="19" stroke-dasharray="2 2" />
+            </svg>
+            <span>¡GRACIAS POR SU ATENCIÓN! · TELAEXACTA 2026</span>
+            <svg class="w-4 h-4 text-pink-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3 L12 6 L16 3 L21 6 L19 11 L16 10 L16 21 L8 21 L8 10 L5 11 L3 6 Z" />
+              <line x1="12" y1="8" x2="12" y2="19" stroke-dasharray="2 2" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-2 bg-pink-100/70 border-t border-pink-200 flex items-center justify-between text-xs text-pink-800">
+        <span>Gibrán Márquez Torres · UABC FCITEC · Meta 3.3</span>
+        <span class="font-mono-y2k font-bold">SLIDE 12 / 12</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       BARRA INFERIOR DE NAVEGACIÓN + INDICADORES DE PROGRESO
+       ======================================================================== -->
+  <footer class="w-full max-w-7xl mx-auto flex items-center justify-between gap-3 px-4 py-2 rounded-2xl bg-white/85 backdrop-blur-md border-2 border-pink-300 shadow-sm z-20">
+    <button onclick="prevSlide()" id="prevBtn" class="y2k-chrome-btn font-bold text-xs sm:text-sm px-4 py-2 rounded-full flex items-center gap-1.5">
+      <span>◀</span>
+      <span>Anterior</span>
+    </button>
+
+    <!-- Puntos de navegación rápida por diapositiva -->
+    <div id="slideDots" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto py-1 px-2">
+      <!-- Generados dinámicamente por JS -->
+    </div>
+
+    <button onclick="nextSlide()" id="nextBtn" class="y2k-pill-btn font-bold text-xs sm:text-sm px-5 py-2 rounded-full flex items-center gap-1.5">
+      <span>Siguiente</span>
+      <span>▶</span>
+    </button>
+  </footer>
+
+  <!-- ========================================================================
+       LÓGICA JAVASCRIPT DE NAVEGACIÓN Y SIMULADOR INTERACTIVO
+       ======================================================================== -->
+  <script>
+    // Estado global de la presentación
+    let currentSlide = 1;
+    const totalSlides = 12;
+
+    // Inicializar puntos de navegación
+    function initDots() {
+      const dotsContainer = document.getElementById('slideDots');
+      dotsContainer.innerHTML = '';
+      for (let i = 1; i <= totalSlides; i++) {
+        const dot = document.createElement('button');
+        dot.onclick = () => goToSlide(i);
+        dot.title = `Ir a diapositiva ${i}`;
+        dot.className = `h-2.5 rounded-full transition-all ${
+          i === currentSlide
+            ? 'w-7 bg-pink-600 border border-pink-800'
+            : 'w-2.5 bg-pink-300 hover:bg-pink-400'
+        }`;
+        dotsContainer.appendChild(dot);
+      }
+    }
+
+    // Cambiar de diapositiva
+    function goToSlide(n) {
+      if (n < 1 || n > totalSlides) return;
+      document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+      const target = document.querySelector(`.slide[data-slide="${n}"]`);
+      if (target) {
+        target.classList.add('active');
+        target.scrollTop = 0;
+      }
+      currentSlide = n;
+      document.getElementById('prevBtn').disabled = currentSlide === 1;
+      document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+      initDots();
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) goToSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) goToSlide(currentSlide - 1);
+    }
+
+    // Pantalla completa
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // ========================================================================
+    // SIMULADOR INTERACTIVO DE STRIP PACKING 2D (SLIDE 10)
+    // ========================================================================
+    let selectedWidth = 1.10;
+
+    const simData = {
+      sofia: {
+        folio: '#TE-2026-042',
+        widths: {
+          1.10: {
+            base: '2.00 m',
+            total: '2.15 m',
+            ai: 'Para un rollo angosto de 1.10 m, los paneles de la falda deben acomodarse en dos hileras longitudinales. Se incluye +15 cm de margen de seguridad.',
+            pieces: [
+              { name: 'Panel Delantero A', dim: '75×52 cm', color: 'bg-pink-200 border-pink-500' },
+              { name: 'Panel Trasero B', dim: '75×52 cm', color: 'bg-fuchsia-200 border-fuchsia-500' },
+              { name: 'Pretina + Margen', dim: '72×14 cm', color: 'bg-rose-200 border-rose-500' }
+            ]
+          },
+          1.50: {
+            base: '1.45 m',
+            total: '1.60 m',
+            ai: 'En ancho estándar de 1.50 m ambas piezas principales caben lado a lado en paralelo, ahorrando 0.55 m respecto al rollo angosto.',
+            pieces: [
+              { name: 'Delantero + Trasero (Paralelo)', dim: '75×142 cm', color: 'bg-pink-200 border-pink-500' },
+              { name: 'Pretina + Vistas', dim: '72×18 cm', color: 'bg-fuchsia-200 border-fuchsia-500' },
+              { name: 'Margen Seguridad', dim: '+15 cm', color: 'bg-emerald-100 border-emerald-400' }
+            ]
+          },
+          2.80: {
+            base: '0.90 m',
+            total: '1.05 m',
+            ai: 'Con rollo doble ancho de 2.80 m todas las piezas se despliegan en una sola franja transversal con máximo aprovechamiento.',
+            pieces: [
+              { name: 'Cuerpo Completo Desplegado', dim: '75×220 cm', color: 'bg-pink-200 border-pink-500' },
+              { name: 'Accesorios y Pretina', dim: '72×45 cm', color: 'bg-fuchsia-200 border-fuchsia-500' },
+              { name: 'Margen Seguridad', dim: '+15 cm', color: 'bg-emerald-100 border-emerald-400' }
+            ]
+          }
+        }
+      },
+      daniel: {
+        folio: '#TE-2026-089',
+        widths: {
+          1.10: {
+            base: '2.70 m',
+            total: '2.90 m',
+            ai: 'Para la capa larga de cosplay (135 cm) en rollo de 1.10 m se requieren dos caídas completas para lograr el vuelo sin comprar metros extra innecesarios.',
+            pieces: [
+              { name: 'Caída Izquierda Capa', dim: '135×95 cm', color: 'bg-fuchsia-200 border-fuchsia-500' },
+              { name: 'Caída Derecha Capa', dim: '135×95 cm', color: 'bg-pink-200 border-pink-500' },
+              { name: 'Cuello + Margen', dim: '+20 cm', color: 'bg-emerald-100 border-emerald-400' }
+            ]
+          },
+          1.50: {
+            base: '1.85 m',
+            total: '2.05 m',
+            ai: 'En rollo de 1.50 m el vuelo de la capa se optimiza en corte diagonal controlado, incluyendo +20 cm de margen de seguridad.',
+            pieces: [
+              { name: 'Cuerpo Principal Capa', dim: '135×145 cm', color: 'bg-fuchsia-200 border-fuchsia-500' },
+              { name: 'Capucha y Hombreras', dim: '50×90 cm', color: 'bg-pink-200 border-pink-500' },
+              { name: 'Margen Seguridad', dim: '+20 cm', color: 'bg-emerald-100 border-emerald-400' }
+            ]
+          },
+          2.80: {
+            base: '1.40 m',
+            total: '1.60 m',
+            ai: 'El ancho de 2.80 m permite cortar la capa semicircular en una sola pieza continua sin costuras centrales.',
+            pieces: [
+              { name: 'Capa Semicircular Única', dim: '135×265 cm', color: 'bg-fuchsia-200 border-fuchsia-500' },
+              { name: 'Capucha Forrada', dim: '45×60 cm', color: 'bg-pink-200 border-pink-500' },
+              { name: 'Margen Seguridad', dim: '+20 cm', color: 'bg-emerald-100 border-emerald-400' }
+            ]
+          }
+        }
+      },
+      carmen: {
+        folio: '#TE-2026-104',
+        widths: {
+          1.10: {
+            base: '2.10 m',
+            total: '2.20 m',
+            ai: 'Modo Avanzado activo: Delantero y espalda de vestido recto en rollo de 1.10 m con margen profesional ajustado (+10 cm).',
+            pieces: [
+              { name: 'Delantero Vestido', dim: '105×52 cm', color: 'bg-rose-200 border-rose-500' },
+              { name: 'Espalda + Mangas', dim: '105×54 cm', color: 'bg-pink-200 border-pink-500' },
+              { name: 'Margen Profesional', dim: '+10 cm', color: 'bg-emerald-100 border-emerald-400' }
+            ]
+          },
+          1.50: {
+            base: '1.30 m',
+            total: '1.40 m',
+            ai: 'Modo Avanzado activo: En 1.50 m de ancho caben delantero, espalda y mangas en paralelo. Orden lista para corte inmediato.',
+            pieces: [
+              { name: 'Delantero + Espalda', dim: '105×104 cm', color: 'bg-rose-200 border-rose-500' },
+              { name: 'Par de Mangas', dim: '58×42 cm', color: 'bg-pink-200 border-pink-500' },
+              { name: 'Margen Profesional', dim: '+10 cm', color: 'bg-emerald-100 border-emerald-400' }
+            ]
+          },
+          2.80: {
+            base: '1.10 m',
+            total: '1.20 m',
+            ai: 'Modo Avanzado activo: Aprovechamiento transversal óptimo en rollo de 2.80 m con sobrante mínimo.',
+            pieces: [
+              { name: 'Trazado Completo', dim: '105×185 cm', color: 'bg-rose-200 border-rose-500' },
+              { name: 'Vistas y Sesgos', dim: '40×70 cm', color: 'bg-pink-200 border-pink-500' },
+              { name: 'Margen Profesional', dim: '+10 cm', color: 'bg-emerald-100 border-emerald-400' }
+            ]
+          }
+        }
+      }
+    };
+
+    function setRollWidth(w) {
+      selectedWidth = w;
+      document.querySelectorAll('.roll-btn').forEach(btn => {
+        btn.classList.remove('bg-pink-600', 'text-white', 'border-pink-600');
+        btn.classList.add('bg-white', 'text-pink-900', 'border-pink-300');
+      });
+      const activeId = w === 1.10 ? 'btnW110' : w === 1.50 ? 'btnW150' : 'btnW280';
+      const activeBtn = document.getElementById(activeId);
+      activeBtn.classList.remove('bg-white', 'text-pink-900', 'border-pink-300');
+      activeBtn.classList.add('bg-pink-600', 'text-white', 'border-pink-600');
+      updateSimulator();
+    }
+
+    function updateSimulator() {
+      const presetKey = document.getElementById('simPreset').value;
+      const preset = simData[presetKey];
+      const info = preset.widths[selectedWidth];
+
+      document.getElementById('simMeters').textContent = info.total;
+      document.getElementById('simRange').textContent = `(Base ${info.base} + margen)`;
+      document.getElementById('simFolio').textContent = `FOLIO ${preset.folio}`;
+      document.getElementById('simWidthLabel').textContent = `ANCHO REAL: ${selectedWidth.toFixed(2)} m`;
+      document.getElementById('simAiText').textContent = info.ai;
+
+      const canvas = document.getElementById('simFabricCanvas');
+      canvas.innerHTML = info.pieces.map(p => `
+        <div class="${p.color} border-2 rounded-xl p-2 flex flex-col items-center justify-center text-center shadow-sm">
+          <span class="text-xs font-extrabold text-pink-950 leading-tight">${p.name}</span>
+          <span class="font-mono-y2k text-[11px] font-bold text-pink-800 mt-1 bg-white/80 px-2 py-0.5 rounded-full">${p.dim}</span>
+        </div>
+      `).join('');
+    }
+
+    // Navegación con teclado (Flechas izquierda/derecha)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') nextSlide();
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevSlide();
+    });
+
+    // Soporte táctil (Swipe horizontal)
+    let touchStartX = 0;
+    document.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    document.addEventListener('touchend', e => {
+      const touchEndX = e.changedTouches[0].screenX;
+      if (touchStartX - touchEndX > 50) nextSlide();
+      if (touchEndX - touchStartX > 50) prevSlide();
+    }, { passive: true });
+
+    // Inicializar estado al cargar
+    window.onload = function () {
+      goToSlide(1);
+      updateSimulator();
+    };
+  </script>
+</body>
+</html>
